@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Barpie Bakers — Custom Orders & Fresh Bakes</title>
+  <meta name="description" content="Barpie Bakers in Nairobi offers custom cakes, cupcakes, pastries, and bread. Build your own order online." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-wrap">
+      <a class="logo" href="#home" aria-label="Barpie Bakers home">
+        <span class="logo-mark">BB</span>
+        <span class="logo-text">Barpie Bakers</span>
+      </a>
+      <nav class="nav">
+        <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+        <ul class="nav-list">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#order">Custom order</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <h1>Fresh bakes, custom-made for your moments</h1>
+          <p>From elegant wedding cakes to everyday treats, Barpie Bakers crafts your perfect bite. Build your custom order in minutes.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#order">Start your custom order</a>
+            <a class="btn btn-outline" href="#menu">Browse our menu</a>
+          </div>
+        </div>
+        <div class="hero-image" role="img" aria-label="Assorted pastries and a frosted cake"></div>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <div class="container">
+        <h2>About Barpie Bakers</h2>
+        <p>We’re a Nairobi-based bakery dedicated to quality, creativity, and community. Our team blends classic techniques with modern flavors to deliver memorable bakes for every occasion. Whether you’re celebrating big milestones or small joys, we’ll craft something that feels just right.</p>
+        <div class="info-grid">
+          <div class="info-card">
+            <h3>Our promise</h3>
+            <p>We use premium ingredients, bake fresh daily, and collaborate closely on custom designs to match your taste and budget.</p>
+          </div>
+          <div class="info-card">
+            <h3>Hours</h3>
+            <p>Mon–Sat: 7:30 AM–6:30 PM<br>Sun: 9:00 AM–3:00 PM</p>
+          </div>
+          <div class="info-card">
+            <h3>Address</h3>
+            <p>Barpie Bakers<br>Ngong Road, near Junction Mall<br>Nairobi, Kenya</p>
+            <p class="muted">Update this to your exact location if needed.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="menu" class="section alt">
+      <div class="container">
+        <h2>Popular menu</h2>
+        <div class="menu-grid">
+          <article class="menu-item">
+            <h3>Signature cakes</h3>
+            <p>Vanilla bean, chocolate fudge, red velvet, lemon zest, black forest, and more—available in classic and premium tiers.</p>
+          </article>
+          <article class="menu-item">
+            <h3>Cupcakes</h3>
+            <p>Mix-and-match flavors with buttercream or cream cheese frosting. Perfect for parties and office treats.</p>
+          </article>
+          <article class="menu-item">
+            <h3>Pastries</h3>
+            <p>Croissants, danishes, cinnamon rolls, éclairs—freshly baked and flaky as they should be.</p>
+          </article>
+          <article class="menu-item">
+            <h3>Artisan bread</h3>
+            <p>Sourdough, multigrain, brioche, baguettes—made with long fermentation for depth of flavor.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="order" class="section">
+      <div class="container">
+        <h2>Build your custom order</h2>
+        <p>Create your perfect bake with flavors, fillings, sizes, and dietary options. You’ll see an estimated price before you submit.</p>
+        <form id="orderForm" action="https://formspree.io/f/YOUR_FORMSPREE_ID" method="POST" enctype="multipart/form-data" novalidate>
+          <fieldset class="form-section">
+            <legend>Contact details</legend>
+            <div class="grid-2">
+              <label>
+                <span>Full name</span>
+                <input type="text" name="name" required autocomplete="name" />
+              </label>
+              <label>
+                <span>Email</span>
+                <input type="email" name="email" required autocomplete="email" />
+              </label>
+              <label>
+                <span>Phone</span>
+                <input type="tel" name="phone" required autocomplete="tel" />
+              </label>
+              <label>
+                <span>Preferred method</span>
+                <select name="contactMethod" required>
+                  <option value="">Select</option>
+                  <option value="phone">Phone</option>
+                  <option value="email">Email</option>
+                  <option value="WhatsApp">WhatsApp</option>
+                </select>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-section">
+            <legend>Order details</legend>
+            <div class="grid-2">
+              <label>
+                <span>Item type</span>
+                <select name="itemType" id="itemType" required>
+                  <option value="">Select</option>
+                  <option value="cake">Cake</option>
+                  <option value="cupcakes">Cupcakes</option>
+                  <option value="pastries">Pastries</option>
+                  <option value="bread">Bread</option>
+                </select>
+              </label>
+              <label>
+                <span>Quantity</span>
+                <input type="number" name="quantity" id="quantity" min="1" value="1" required />
+              </label>
+
+              <label>
+                <span>Size</span>
+                <select name="size" id="size" required>
+                  <option value="">Select</option>
+                  <option value="6-inch">6-inch</option>
+                  <option value="8-inch">8-inch</option>
+                  <option value="10-inch">10-inch</option>
+                  <option value="sheet-half">Half sheet</option>
+                  <option value="sheet-full">Full sheet</option>
+                </select>
+              </label>
+              <label>
+                <span>Flavor</span>
+                <select name="flavor" id="flavor" required>
+                  <option value="">Select</option>
+                  <option value="vanilla">Vanilla bean</option>
+                  <option value="chocolate">Chocolate fudge</option>
+                  <option value="red-velvet">Red velvet</option>
+                  <option value="lemon">Lemon zest</option>
+                  <option value="black-forest">Black forest</option>
+                </select>
+              </label>
+
+              <label>
+                <span>Filling</span>
+                <select name="filling" id="filling">
+                  <option value="">None</option>
+                  <option value="ganache">Chocolate ganache</option>
+                  <option value="cream-cheese">Cream cheese</option>
+                  <option value="strawberry">Strawberry compote</option>
+                  <option value="lemon-curd">Lemon curd</option>
+                </select>
+              </label>
+              <label>
+                <span>Frosting</span>
+                <select name="frosting" id="frosting" required>
+                  <option value="">Select</option>
+                  <option value="buttercream">Buttercream</option>
+                  <option value="whipped-cream">Whipped cream</option>
+                  <option value="ganache">Ganache</option>
+                  <option value="fondant">Fondant</option>
+                </select>
+              </label>
+
+              <label>
+                <span>Dietary options</span>
+                <select name="diet" id="diet">
+                  <option value="">None</option>
+                  <option value="eggless">Eggless</option>
+                  <option value="gluten-free">Gluten-free</option>
+                  <option value="vegan">Vegan</option>
+                  <option value="low-sugar">Low sugar</option>
+                </select>
+              </label>
+              <label>
+                <span>Theme or design notes</span>
+                <input type="text" name="designNotes" placeholder="e.g., pastel florals, football theme, minimal" />
+              </label>
+
+              <label>
+                <span>Reference image (optional)</span>
+                <input type="file" name="referenceImage" accept="image/*" />
+              </label>
+              <label>
+                <span>Event date</span>
+                <input type="date" name="eventDate" id="eventDate" required />
+              </label>
+
+              <label>
+                <span>Pickup or delivery</span>
+                <select name="fulfillment" id="fulfillment" required>
+                  <option value="">Select</option>
+                  <option value="pickup">Pickup (free)</option>
+                  <option value="delivery">Delivery (fee)</option>
+                </select>
+              </label>
+              <label id="deliveryAddressLabel" class="hidden">
+                <span>Delivery address</span>
+                <input type="text" name="deliveryAddress" placeholder="Estate, street, building, floor" />
+              </label>
+            </div>
+
+            <div class="price-box" aria-live="polite">
+              <strong>Estimated total:</strong> <span id="priceTotal">KES 0</span>
+              <p class="muted">Final price will be confirmed after we review your design and delivery details.</p>
+              <input type="hidden" name="estimatedTotal" id="estimatedTotal" />
+            </div>
+          </fieldset>
+
+          <fieldset class="form-section">
+            <legend>Additional notes</legend>
+            <label>
+              <span>Message to the baker</span>
+              <textarea name="notes" rows="4" placeholder="Tell us anything else we should know (allergies, timing, decoration preferences)"></textarea>
+            </label>
+          </fieldset>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Submit order request</button>
+            <p id="formStatus" role="status" class="form-status" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section id="contact" class="section alt">
+      <div class="container">
+        <h2>Contact & location</h2>
+        <div class="contact-grid">
+          <div>
+            <p><strong>Address:</strong> Ngong Road, near Junction Mall, Nairobi</p>
+            <p><strong>Phone:</strong> +254 700 000 000</p>
+            <p><strong>Email:</strong> hello@barpiebakers.co.ke</p>
+            <p><strong>Instagram:</strong> @barpiebakers</p>
+          </div>
+          <div>
+            <p><strong>Pickup info:</strong> Please bring your order confirmation and arrive within your selected window.</p>
+            <p><strong>Delivery areas:</strong> Kilimani, Kileleshwa, Lavington, Hurlingham, Dagoretti, and nearby neighborhoods. Delivery fee varies by distance.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-wrap">
+      <p>© <span id="year"></span> Barpie Bakers. All rights reserved.</p>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#menu">Menu</a>
+        <a href="#order">Custom order</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
